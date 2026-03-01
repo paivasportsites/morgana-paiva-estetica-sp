@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    
+    <title>Dra. Morgana Paiva | Estética Médica Avançada SP</title>
+    <meta name="description" content="Especialista em rejuvenescimento natural e harmonização facial de alto padrão em São Paulo. Unidade Vila Nova Conceição.">
+    
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;600;700&family=Playfair+Display:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <style>
+        :root {
+            --gold: #C5A47E; 
+            --dark: #121212;
+            --nude: #FDFBF9;
+            --white: #FFFFFF;
+            --transition: all 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        html { scroll-behavior: smooth; }
+        body { font-family: 'Montserrat', sans-serif; color: var(--dark); background: var(--white); line-height: 1.6; }
+
+        /* LOGOMARCA CSS CUSTOM */
+        .logo-container { display: flex; align-items: center; gap: 12px; text-decoration: none; }
+        .logo-symbol { 
+            width: 42px; height: 42px; border: 1px solid var(--gold); 
+            display: flex; align-items: center; justify-content: center;
+            border-radius: 50%; font-family: 'Playfair Display', serif;
+            color: var(--gold); font-size: 1.1rem; font-weight: bold;
+        }
+        .logo-text { font-family: 'Playfair Display', serif; font-size: 1.2rem; color: var(--dark); font-weight: 700; line-height: 1; text-transform: uppercase; letter-spacing: 1px; }
+        .logo-text span { display: block; font-family: 'Montserrat'; font-size: 0.5rem; letter-spacing: 3px; color: var(--gold); margin-top: 4px; }
+
+        /* HEADER */
+        header { 
+            position: fixed; width: 100%; top: 0; z-index: 1000; 
+            background: rgba(255, 255, 255, 0.98); border-bottom: 1px solid #F0E6E2;
+        }
+        nav { display: flex; justify-content: space-between; align-items: center; height: 80px; padding: 0 5%; }
+        .nav-links a { text-decoration: none; color: var(--dark); font-size: 0.65rem; text-transform: uppercase; letter-spacing: 2px; margin-left: 20px; font-weight: 700; transition: 0.3s; }
+        .nav-links a:hover { color: var(--gold); }
+
+        /* HERO - FOTO CENTRALIZADA E FOCO TOTAL */
+        .hero { 
+            height: 100vh; width: 100%; display: flex; align-items: flex-end; justify-content: center;
+            background: url('https://images.pexels.com/photos/5215024/pexels-photo-5215024.jpeg?auto=compress&cs=tinysrgb&w=1920') no-repeat;
+            background-size: cover; background-position: center; position: relative;
+            padding-bottom: 80px;
+        }
+        .hero::before {
+            content: ''; position: absolute; top: 0; left: 0; width: 100%; height: 100%;
+            background: linear-gradient(to bottom, rgba(255,255,255,0.2) 50%, rgba(255,255,255,0.9) 95%);
+        }
+        .hero-content { position: relative; z-index: 2; text-align: center; max-width: 800px; }
+        .hero h1 { font-family: 'Playfair Display', serif; font-size: clamp(2rem, 5vw, 3.5rem); color: var(--dark); margin-bottom: 25px; }
+        .hero h1 i { font-weight: 400; color: var(--gold); }
+        .btn-group { display: flex; gap: 20px; justify-content: center; margin-top: 20px; }
+        .btn-main { 
+            padding: 18px 40px; background: var(--dark); color: white; 
+            text-decoration: none; font-size: 0.7rem; letter-spacing: 3px; font-weight: 700; text-transform: uppercase; transition: var(--transition);
+        }
+        .btn-outline { 
+            padding: 18px 40px; border: 1px solid var(--dark); color: var(--dark); 
+            text-decoration: none; font-size: 0.7rem; letter-spacing: 3px; font-weight: 700; text-transform: uppercase; transition: var(--transition);
+        }
+        .btn-main:hover { background: var(--gold); transform: translateY(-5px); border-color: var(--gold); }
+        .btn-outline:hover { background: var(--dark); color: white; transform: translateY(-5px); }
+
+        /* SEÇÕES PADRÃO */
+        section { padding: 100px 8%; }
+        .section-title { text-align: center; margin-bottom: 60px; }
+        .section-title h2 { font-family: 'Playfair Display', serif; font-size: 2.8rem; }
+        .section-title span { color: var(--gold); text-transform: uppercase; font-size: 0.7rem; letter-spacing: 5px; display: block; margin-bottom: 10px; }
+
+        /* A DOUTORA */
+        .about-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 80px; align-items: center; }
+        .about-img img { width: 100%; border: 1px solid #eee; padding: 10px; background: white; }
+        .about-text p { margin-bottom: 20px; color: #555; font-weight: 300; font-size: 1.1rem; }
+
+        /* TRATAMENTOS CARDS */
+        .services-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 30px; }
+        .s-card { background: var(--nude); padding: 50px 30px; text-align: center; transition: var(--transition); border: 1px solid transparent; }
+        .s-card:hover { background: white; border-color: var(--gold); transform: translateY(-10px); }
+        .s-card i { font-size: 1.5rem; color: var(--gold); margin-bottom: 20px; display: block; }
+        .s-card h3 { font-family: 'Playfair Display', serif; font-size: 1.4rem; margin-bottom: 15px; }
+
+        /* RESULTADOS (ANTES E DEPOIS) */
+        .results-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 40px; }
+        .res-item { background: white; padding: 15px; border: 1px solid #eee; }
+        .res-img { display: flex; gap: 5px; }
+        .res-img img { width: 50%; height: 400px; object-fit: cover; }
+
+        /* LOCALIZAÇÃO SP */
+        .location-box { display: grid; grid-template-columns: 1fr 1.5fr; background: var(--nude); overflow: hidden; margin-top: 50px; box-shadow: 0 30px 60px rgba(0,0,0,0.05); }
+        .loc-text { padding: 60px; }
+        .loc-map { height: 500px; }
+        .loc-map iframe { width: 100%; height: 100%; border: none; filter: grayscale(1); }
+
+        /* FOOTER */
+        footer { background: #0c0c0c; color: white; padding: 80px 8% 40px; }
+        .footer-grid { display: grid; grid-template-columns: 2fr 1fr 1fr; gap: 60px; }
+        .legal { text-align: center; border-top: 1px solid rgba(255,255,255,0.05); padding-top: 40px; font-size: 0.6rem; letter-spacing: 2px; opacity: 0.5; margin-top: 60px; }
+        .legal a { color: var(--gold); text-decoration: none; font-weight: bold; }
+
+        @media (max-width: 900px) {
+            .nav-links, .btn-group { display: none; }
+            .about-grid, .services-grid, .results-grid, .location-box, .footer-grid { grid-template-columns: 1fr; }
+            .hero h1 { font-size: 2.2rem; }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <nav>
+            <a href="#" class="logo-container">
+                <div class="logo-symbol">MP</div>
+                <div class="logo-text">MORGANA PAIVA<span>Medical Excellence</span></div>
+            </a>
+            <div class="nav-links">
+                <a href="#home">Início</a>
+                <a href="#doutora">A Doutora</a>
+                <a href="#tratamentos">Tratamentos</a>
+                <a href="#resultados">Resultados</a>
+                <a href="#localizacao">Localização</a>
+            </div>
+        </nav>
+    </header>
+
+    <section id="home" class="hero">
+        <div class="hero-content">
+            <h1>Elegância é a beleza que <i>não desaparece</i>.</h1>
+            <div class="btn-group">
+                <a href="#tratamentos" class="btn-main">Conhecer Protocolos</a>
+                <a href="#localizacao" class="btn-outline">Visitar Unidade SP</a>
+            </div>
+        </div>
+    </section>
+
+    <section id="doutora">
+        <div class="about-grid">
+            <div class="about-img">
+                <img src="https://images.pexels.com/photos/5215016/pexels-photo-5215016.jpeg?auto=compress&cs=tinysrgb&w=800" alt="Dra Morgana Paiva">
+            </div>
+            <div class="about-text">
+                <div class="section-title" style="text-align: left;">
+                    <span>The Specialist</span>
+                    <h2>Dra. Morgana Paiva</h2>
+                </div>
+                <p>Especialista em dermatologia avançada e harmonização facial, Dra. Morgana Paiva é reconhecida pela precisão cirúrgica em procedimentos minimamente invasivos.</p>
+                <p>Com sede na Vila Nova Conceição em **São Paulo**, sua clínica atende o mais alto padrão de exigência, unindo tecnologia alemã e o refinamento da estética francesa.</p>
+                <p><b>CRM 0000-SP | RQE 0000</b></p>
+            </div>
+        </div>
+    </section>
+
+    <section id="tratamentos" style="background: var(--nude);">
+        <div class="section-title">
+            <span>Signature Procedures</span>
+            <h2>Protocolos Exclusivos</h2>
+        </div>
+        <div class="services-grid">
+            <div class="s-card">
+                <i class="fa-solid fa-gem"></i>
+                <h3>Diamond Glow</h3>
+                <p>Revitalização profunda com partículas de diamante e hidratação celular.</p>
+            </div>
+            <div class="s-card">
+                <i class="fa-solid fa-wand-sparkles"></i>
+                <h3>Lifting Líquido</h3>
+                <p>Reposição volumétrica estratégica para um rejuvenescimento imediato.</p>
+            </div>
+            <div class="s-card">
+                <i class="fa-solid fa-dna"></i>
+                <h3>Bio-Regeneração</h3>
+                <p>Estímulo de colágeno autólogo para firmeza e sustentação da face.</p>
+            </div>
+        </div>
+    </section>
+
+    <section id="resultados">
+        <div class="section-title">
+            <span>Portfolio Cases</span>
+            <h2>Resultados Reais</h2>
+        </div>
+        <div class="results-grid">
+            <div class="res-item">
+                <div class="res-img">
+                    <img src="https://images.pexels.com/photos/3762871/pexels-photo-3762871.jpeg?auto=compress&cs=tinysrgb&w=600">
+                    <img src="https://images.pexels.com/photos/3762466/pexels-photo-3762466.jpeg?auto=compress&cs=tinysrgb&w=600">
+                </div>
+                <p style="text-align:center; margin-top:15px; font-weight:600; color:var(--gold);">Harmonização Facial 4D</p>
+            </div>
+            <div class="res-item">
+                <div class="res-img">
+                    <img src="https://images.pexels.com/photos/3762453/pexels-photo-3762453.jpeg?auto=compress&cs=tinysrgb&w=600">
+                    <img src="https://images.pexels.com/photos/3762402/pexels-photo-3762402.jpeg?auto=compress&cs=tinysrgb&w=600">
+                </div>
+                <p style="text-align:center; margin-top:15px; font-weight:600; color:var(--gold);">Tratamento de Linhas de Expressão</p>
+            </div>
+        </div>
+    </section>
+
+    <section id="localizacao" style="padding-bottom: 0;">
+        <div class="section-title">
+            <span>Location</span>
+            <h2>São Paulo - Unidade VIP</h2>
+        </div>
+        <div class="location-box">
+            <div class="loc-text">
+                <h4 style="color:var(--gold); margin-bottom: 20px;">Vila Nova Conceição</h4>
+                <p>Rua Jacques Félix, 120 - 10º Andar<br>Próximo ao Parque Ibirapuera<br>São Paulo, SP</p>
+                <br>
+                <p><b>Concierge SP:</b> (11) 99999-8888</p>
+                <br>
+                <a href="https://wa.me/5511999998888" class="btn-main" style="display:block; text-align:center;">Agendar via WhatsApp</a>
+            </div>
+            <div class="loc-map">
+                <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3656.4484436531946!2d-46.6713437!3d-23.5882676!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x94ce59f1062d3133%3A0x6659f8a379374971!2sVila%20Nova%20Concei%C3%A7%C3%A3o%2C%20S%C3%A3o%20Paulo%20-%20SP!5e0!3m2!1spt-BR!2sbr!4v1715632124567!5m2!1spt-BR!2sbr"></iframe>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <div class="footer-grid">
+            <div>
+                <div class="logo-container" style="margin-bottom: 20px;">
+                    <div class="logo-symbol" style="color:white; border-color:white;">MP</div>
+                    <div class="logo-text" style="color:white;">MORGANA PAIVA</div>
+                </div>
+                <p style="opacity:0.5;">A medicina estética levada ao patamar de arte. Atendimento exclusivo com foco em resultados naturais e tecnologia de ponta no coração de SP.</p>
+            </div>
+            <div>
+                <h4 style="color:var(--gold); margin-bottom:20px;">Menu</h4>
+                <p><a href="#doutora" style="color:white; text-decoration:none;">A Doutora</a></p>
+                <p><a href="#tratamentos" style="color:white; text-decoration:none;">Tratamentos</a></p>
+                <p><a href="#resultados" style="color:white; text-decoration:none;">Resultados</a></p>
+            </div>
+            <div>
+                <h4 style="color:var(--gold); margin-bottom:20px;">Contato</h4>
+                <p>vip@morganapaiva.com.br</p>
+                <p>(11) 99999-8888</p>
+                <p>São Paulo | SP</p>
+            </div>
+        </div>
+        <div class="legal">
+            © 2026 DRA. MORGANA PAIVA | CRM 0000-SP | RQE 0000 <br><br>
+            CRIADO POR <a href="http://www.paivasportsagency.com.br" target="_blank">PAIVA SPORTS AGENCY</a>
+        </div>
+    </footer>
+
+</body>
+</html>
